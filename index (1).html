@@ -3,487 +3,644 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EduAI Indonesia – AI untuk Pendidikan</title>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <title>EduAI Indonesia – AI untuk Pendidikan Berkualitas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
   <style>
     :root {
-      --ink: #0d0d0d;
-      --paper: #faf7f2;
-      --cream: #f0ebe0;
-      --blue: #1a3cff;
-      --blue-light: #e8ecff;
-      --orange: #ff6b2b;
-      --orange-light: #fff0ea;
-      --green: #00a86b;
-      --green-light: #e6f7f1;
-      --yellow: #ffd60a;
-      --border: #e0d9ce;
-      --muted: #7a7065;
-      --surface: #ffffff;
+      --ink: #0f172a;
+      --paper: #f8fafc;
+      --blue: #2563eb;
+      --blue-light: #dbeafe;
+      --green: #059669;
+      --green-light: #d1fae5;
+      --orange: #ea580c;
+      --orange-light: #ffedd5;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --card: #ffffff;
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); overflow-x: hidden; }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* NAV */
     nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(248,250,252,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 1rem 3rem;
-      background: rgba(250,247,242,0.92); backdrop-filter: blur(12px);
-      border-bottom: 1.5px solid var(--border);
+      height: 64px;
     }
-    .nav-logo { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 900; }
-    .nav-logo span { color: var(--blue); }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 900;
+      color: var(--blue);
+      text-decoration: none;
+    }
     .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: .88rem; font-weight: 500; transition: color .2s; }
-    .nav-links a:hover { color: var(--blue); }
-    .nav-cta { background: var(--ink); color: #fff; padding: .5rem 1.3rem; border-radius: 999px; font-size: .85rem; font-weight: 600; text-decoration: none; transition: background .2s; }
-    .nav-cta:hover { background: var(--blue); }
-
-    .hero {
-      min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
-      align-items: center; gap: 4rem; padding: 8rem 3rem 4rem;
-      max-width: 1200px; margin: 0 auto;
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-size: 0.9rem; font-weight: 500;
+      transition: color 0.2s;
     }
-    .hero-tag { display: inline-flex; align-items: center; gap: .5rem; background: var(--blue-light); color: var(--blue); padding: .35rem 1rem; border-radius: 999px; font-size: .75rem; font-weight: 600; margin-bottom: 1.5rem; }
-    .hero h1 { font-family: 'Fraunces', serif; font-size: clamp(2.8rem,5vw,4.5rem); font-weight: 900; line-height: 1.05; letter-spacing: -1.5px; margin-bottom: 1.5rem; }
-    .hero h1 em { font-style: italic; color: var(--blue); }
-    .hero p { color: var(--muted); line-height: 1.8; font-size: 1rem; max-width: 440px; margin-bottom: 2rem; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-badge {
+      background: var(--blue); color: white;
+      padding: 0.35rem 1rem; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 600;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 90vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 4rem;
+      padding: 6rem 5rem;
+      background: linear-gradient(135deg, #f0f7ff 0%, #f8fafc 60%, #ecfdf5 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -120px; right: -120px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #dbeafe 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--blue-light); color: var(--blue);
+      padding: 0.4rem 1rem; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900; line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 span { color: var(--blue); }
+    .hero p {
+      font-size: 1.1rem; color: var(--muted);
+      max-width: 480px; margin-bottom: 2.5rem;
+    }
     .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .btn-dark { background: var(--ink); color: #fff; padding: .85rem 2rem; border-radius: 999px; font-weight: 600; font-size: .92rem; text-decoration: none; transition: background .2s, transform .2s; border: none; cursor: pointer; display: inline-block; }
-    .btn-dark:hover { background: var(--blue); transform: translateY(-2px); }
-    .btn-light { background: transparent; color: var(--ink); padding: .85rem 2rem; border-radius: 999px; font-weight: 600; font-size: .92rem; text-decoration: none; border: 1.5px solid var(--border); transition: border-color .2s, transform .2s; cursor: pointer; display: inline-block; }
-    .btn-light:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--blue); color: white;
+      padding: 0.8rem 2rem; border-radius: 8px;
+      font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,99,235,0.3); }
+    .btn-outline {
+      background: transparent; color: var(--blue);
+      padding: 0.8rem 2rem; border-radius: 8px;
+      font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; border: 2px solid var(--blue); cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-outline:hover { background: var(--blue-light); }
 
-    .hero-right { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .hero-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 20px; padding: 1.5rem; transition: transform .2s; }
-    .hero-card:hover { transform: translateY(-4px); }
-    .hero-card.blue { background: var(--blue); color: #fff; border-color: var(--blue); }
-    .hero-card.orange { background: var(--orange); color: #fff; border-color: var(--orange); }
-    .hero-card.tall { grid-row: span 2; display: flex; flex-direction: column; justify-content: space-between; }
-    .hc-icon { font-size: 2rem; margin-bottom: .8rem; }
-    .hc-title { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
-    .hc-num { font-family: 'Fraunces', serif; font-size: 2.5rem; font-weight: 900; margin-top: .5rem; }
-    .hc-label { font-size: .78rem; opacity: .75; margin-top: .2rem; }
+    /* Hero visual */
+    .hero-visual {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+      position: relative; z-index: 1;
+    }
+    .mini-card {
+      background: white; border-radius: 16px;
+      padding: 1.5rem; box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      animation: float 4s ease-in-out infinite;
+    }
+    .mini-card:nth-child(2) { animation-delay: 0.5s; margin-top: 1.5rem; }
+    .mini-card:nth-child(3) { animation-delay: 1s; }
+    .mini-card:nth-child(4) { animation-delay: 1.5s; margin-top: 1.5rem; }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .mini-card .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .mini-card .label { font-size: 0.75rem; color: var(--muted); }
+    .mini-card .value { font-size: 1.4rem; font-weight: 700; color: var(--ink); }
 
-    .stats-bar { background: var(--ink); color: #fff; display: flex; flex-wrap: wrap; justify-content: center; padding: 2rem 3rem; }
-    .stat-item { padding: 1rem 3rem; text-align: center; border-right: 1px solid rgba(255,255,255,0.15); }
-    .stat-item:last-child { border-right: none; }
-    .stat-num { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 900; color: var(--yellow); }
-    .stat-label { font-size: .78rem; color: rgba(255,255,255,0.6); margin-top: .2rem; }
+    /* STATS */
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; background: var(--border);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stat {
+      background: white; padding: 2.5rem 2rem; text-align: center;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem; font-weight: 900; color: var(--blue);
+    }
+    .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
 
-    .section { padding: 6rem 3rem; max-width: 1200px; margin: 0 auto; }
-    .section-tag { display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--blue); margin-bottom: .6rem; }
-    .section-title { font-family: 'Fraunces', serif; font-size: clamp(2rem,3.5vw,3rem); font-weight: 900; letter-spacing: -1px; line-height: 1.1; }
-    .section-title em { font-style: italic; color: var(--orange); }
-    .section-sub { color: var(--muted); max-width: 500px; line-height: 1.75; margin-top: .8rem; }
-    hr.div { border: none; border-top: 1.5px solid var(--border); }
+    /* SECTIONS */
+    section { padding: 5rem 5rem; }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--blue);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 900; line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-sub { color: var(--muted); max-width: 560px; font-size: 1rem; margin-bottom: 3rem; }
 
-    .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
-    .dash-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 20px; padding: 1.8rem; transition: border-color .2s, transform .2s; }
-    .dash-card:hover { border-color: var(--blue); transform: translateY(-3px); }
-    .dash-card.wide { grid-column: 1 / -1; }
-    .dash-card h3 { font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 700; margin-bottom: 1.2rem; }
-    .chart-wrap { position: relative; height: 220px; }
-    .chart-wrap.tall { height: 270px; }
+    /* FITUR */
+    .features-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .feature-card {
+      background: var(--card); border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 2rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+    .feature-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1.2rem;
+    }
+    .feature-icon.blue { background: var(--blue-light); }
+    .feature-icon.green { background: var(--green-light); }
+    .feature-icon.orange { background: var(--orange-light); }
+    .feature-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .feature-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
 
-    .fitur-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
-    .fitur-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 20px; padding: 2rem; transition: transform .2s, border-color .2s; }
-    .fitur-card:hover { transform: translateY(-5px); border-color: var(--orange); }
-    .fitur-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.2rem; }
-    .fitur-card h4 { font-family: 'Fraunces', serif; font-size: 1.05rem; font-weight: 700; margin-bottom: .5rem; }
-    .fitur-card p { font-size: .85rem; color: var(--muted); line-height: 1.7; }
-    .fitur-tag { display: inline-block; margin-top: 1rem; padding: .25rem .8rem; border-radius: 999px; font-size: .72rem; font-weight: 600; }
+    /* DASHBOARD */
+    .dashboard { background: var(--ink); color: white; }
+    .dashboard .section-tag { color: #60a5fa; }
+    .dashboard .section-title { color: white; }
+    .dashboard .section-sub { color: #94a3b8; }
+    .charts-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    }
+    .chart-box {
+      background: #1e293b; border-radius: 16px;
+      padding: 1.8rem; border: 1px solid #334155;
+    }
+    .chart-box.wide { grid-column: span 2; }
+    .chart-title { font-size: 0.9rem; font-weight: 600; color: #e2e8f0; margin-bottom: 1.2rem; }
+    .chart-box canvas { max-height: 220px; }
 
-    .berita-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
-    .berita-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 20px; overflow: hidden; transition: transform .2s, border-color .2s; }
-    .berita-card:hover { transform: translateY(-5px); border-color: var(--green); }
-    .berita-thumb { height: 120px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
-    .berita-body { padding: 1.3rem; }
-    .berita-meta { font-size: .72rem; color: var(--muted); margin-bottom: .5rem; }
-    .berita-body h4 { font-family: 'Fraunces', serif; font-size: .95rem; font-weight: 700; line-height: 1.4; margin-bottom: .5rem; }
-    .berita-body p { font-size: .82rem; color: var(--muted); line-height: 1.65; }
-    .berita-chip { display: inline-block; margin-top: .8rem; background: var(--green-light); color: var(--green); border-radius: 999px; padding: .2rem .7rem; font-size: .72rem; font-weight: 600; }
+    /* BERITA */
+    .berita { background: #f0f7ff; }
+    .berita-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .berita-card {
+      background: white; border-radius: 16px;
+      overflow: hidden; border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .berita-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); }
+    .berita-img {
+      height: 140px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+    }
+    .berita-body { padding: 1.5rem; }
+    .berita-tag {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--green);
+      background: var(--green-light);
+      padding: 0.2rem 0.6rem; border-radius: 999px;
+      display: inline-block; margin-bottom: 0.75rem;
+    }
+    .berita-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; line-height: 1.4; }
+    .berita-card p { font-size: 0.82rem; color: var(--muted); }
 
-    .demo-box { background: var(--surface); border: 1.5px solid var(--border); border-radius: 24px; padding: 2.5rem; margin-top: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
-    .demo-left h3 { font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 900; margin-bottom: .8rem; }
-    .demo-left p { font-size: .88rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.5rem; }
-    .demo-form { display: flex; flex-direction: column; gap: 1rem; }
-    .demo-form select, .demo-form textarea { background: var(--paper); border: 1.5px solid var(--border); color: var(--ink); border-radius: 12px; padding: .8rem 1rem; font-family: inherit; font-size: .88rem; outline: none; transition: border-color .2s; }
-    .demo-form select:focus, .demo-form textarea:focus { border-color: var(--blue); }
-    .demo-form textarea { resize: vertical; min-height: 90px; }
-    .demo-form label { font-size: .78rem; color: var(--muted); font-weight: 600; margin-bottom: -.5rem; }
-    .demo-right { background: var(--ink); border-radius: 16px; padding: 1.5rem; min-height: 200px; display: flex; flex-direction: column; }
-    .demo-right-top { display: flex; align-items: center; gap: .5rem; margin-bottom: 1rem; }
-    .demo-dot { width: 10px; height: 10px; border-radius: 50%; }
-    .demo-result-text { font-size: .88rem; color: rgba(255,255,255,0.85); line-height: 1.8; flex: 1; }
-    .demo-placeholder { color: rgba(255,255,255,0.3); font-size: .85rem; font-style: italic; }
+    /* AI DEMO */
+    .demo { background: white; }
+    .demo-container {
+      display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: start;
+    }
+    .demo-left { position: sticky; top: 5rem; }
+    .role-btns { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; }
+    .role-btn {
+      padding: 0.9rem 1.5rem; border-radius: 10px;
+      border: 2px solid var(--border); background: white;
+      cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 600; text-align: left;
+      display: flex; align-items: center; gap: 0.75rem;
+      transition: all 0.2s;
+    }
+    .role-btn.active {
+      border-color: var(--blue); background: var(--blue-light); color: var(--blue);
+    }
+    .chat-window {
+      background: var(--paper); border-radius: 20px;
+      border: 1px solid var(--border); overflow: hidden;
+    }
+    .chat-header {
+      background: var(--blue); color: white;
+      padding: 1rem 1.5rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .chat-dot { width: 8px; height: 8px; border-radius: 50%; background: #86efac; }
+    .chat-header span { font-weight: 600; font-size: 0.9rem; }
+    .chat-messages { padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; min-height: 300px; }
+    .msg { max-width: 80%; padding: 0.8rem 1.1rem; border-radius: 14px; font-size: 0.88rem; line-height: 1.5; }
+    .msg.ai { background: white; border: 1px solid var(--border); align-self: flex-start; border-bottom-left-radius: 4px; }
+    .msg.user { background: var(--blue); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .chat-input-area {
+      border-top: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      display: flex; gap: 0.75rem;
+    }
+    .chat-input {
+      flex: 1; padding: 0.7rem 1rem; border-radius: 8px;
+      border: 1px solid var(--border); font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem; outline: none;
+    }
+    .chat-input:focus { border-color: var(--blue); }
+    .chat-send {
+      background: var(--blue); color: white;
+      border: none; border-radius: 8px;
+      padding: 0.7rem 1.2rem; cursor: pointer;
+      font-weight: 600; font-size: 0.88rem;
+      transition: opacity 0.2s;
+    }
+    .chat-send:hover { opacity: 0.85; }
 
-    footer { background: var(--ink); color: rgba(255,255,255,0.6); text-align: center; padding: 3rem 2rem; font-size: .82rem; }
-    footer strong { color: var(--yellow); }
-    footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
+    /* FOOTER */
+    footer {
+      background: var(--ink); color: #94a3b8;
+      padding: 3rem 5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    footer .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 900; color: white;
+    }
+    footer p { font-size: 0.85rem; }
+    .sdg-badge {
+      background: #1e293b; border-radius: 8px;
+      padding: 0.5rem 1rem; font-size: 0.8rem;
+      color: #60a5fa;
+    }
 
-    @media (max-width: 768px) {
-      nav { padding: 1rem 1.5rem; }
-      .nav-links, .nav-cta { display: none; }
-      .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; gap: 2rem; }
-      .hero-right { display: none; }
-      .dash-grid, .fitur-grid, .berita-grid { grid-template-columns: 1fr; }
-      .dash-card.wide { grid-column: 1; }
-      .demo-box { grid-template-columns: 1fr; }
-      .section { padding: 4rem 1.5rem; }
-      .stat-item { padding: .8rem 1.5rem; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 3rem 2rem; }
+      .hero-visual { display: none; }
+      .stats { grid-template-columns: repeat(2,1fr); }
+      section { padding: 3rem 2rem; }
+      .features-grid, .berita-grid { grid-template-columns: 1fr; }
+      .charts-grid { grid-template-columns: 1fr; }
+      .chart-box.wide { grid-column: span 1; }
+      .demo-container { grid-template-columns: 1fr; }
+      footer { flex-direction: column; padding: 2rem; }
+      nav { padding: 0 1rem; }
+      .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
 
+<!-- NAV -->
 <nav>
-  <div class="nav-logo">Edu<span>AI</span> Indonesia</div>
+  <a class="nav-logo" href="#">EduAI Indonesia</a>
   <ul class="nav-links">
+    <li><a href="#fitur">Fitur</a></li>
     <li><a href="#dashboard">Dashboard</a></li>
-    <li><a href="#fitur">Fitur AI</a></li>
-    <li><a href="#berita">Berita</a></li>
-    <li><a href="#demo">Coba AI</a></li>
+    <li><a href="#berita">Berita Baik</a></li>
+    <li><a href="#demo">AI Demo</a></li>
   </ul>
-  <a href="#demo" class="nav-cta">Coba Sekarang</a>
+  <span class="nav-badge">SDG 4 – Quality Education</span>
 </nav>
 
-<div style="max-width:1200px;margin:0 auto">
-  <div class="hero">
-    <div>
-      <div class="hero-tag">🎓 AI untuk SDG 4 — Pendidikan Berkualitas</div>
-      <h1>Masa Depan<br/>Pendidikan<br/><em>Indonesia</em><br/>Ada di Sini</h1>
-      <p>Platform AI open-source yang menghadirkan pengalaman belajar adaptif, personal, dan merata untuk seluruh pelajar Indonesia — dari Sabang sampai Merauke.</p>
-      <div class="hero-btns">
-        <a href="#dashboard" class="btn-dark">Lihat Dashboard</a>
-        <a href="#fitur" class="btn-light">Eksplorasi Fitur</a>
-      </div>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">🇮🇩 Platform AI Pendidikan Indonesia</div>
+    <h1>Teknologi AI untuk <span>Pendidikan Merata</span> di Seluruh Nusantara</h1>
+    <p>Menjembatani kesenjangan pendidikan dari Sabang sampai Merauke dengan kecerdasan buatan yang adaptif, inklusif, dan dapat diakses oleh semua siswa Indonesia.</p>
+    <div class="hero-btns">
+      <a href="#demo" class="btn-primary">Coba AI Tutor →</a>
+      <a href="#dashboard" class="btn-outline">Lihat Dashboard</a>
     </div>
-    <div class="hero-right">
-      <div class="hero-card blue tall">
-        <div><div class="hc-icon">🤖</div><div class="hc-title">AI Tutor Adaptif untuk setiap siswa</div></div>
-        <div><div class="hc-num">98%</div><div class="hc-label">Tingkat kepuasan belajar</div></div>
-      </div>
-      <div class="hero-card">
-        <div class="hc-icon">📚</div>
-        <div class="hc-title">Konten Kurikulum Merdeka</div>
-        <div class="hc-num" style="font-size:1.8rem">2.400+</div>
-        <div class="hc-label">Modul tersedia</div>
-      </div>
-      <div class="hero-card orange">
-        <div class="hc-icon">🌍</div>
-        <div class="hc-title">Jangkauan Wilayah 3T</div>
-        <div class="hc-num" style="font-size:1.8rem">514</div>
-        <div class="hc-label">Kabupaten/kota</div>
-      </div>
+  </div>
+  <div class="hero-visual">
+    <div class="mini-card">
+      <div class="icon">🤖</div>
+      <div class="label">AI Tutor Aktif</div>
+      <div class="value">12.4K</div>
     </div>
+    <div class="mini-card">
+      <div class="icon">📈</div>
+      <div class="label">Peningkatan Nilai</div>
+      <div class="value">+38%</div>
+    </div>
+    <div class="mini-card">
+      <div class="icon">🏫</div>
+      <div class="label">Sekolah Terjangkau</div>
+      <div class="value">2.847</div>
+    </div>
+    <div class="mini-card">
+      <div class="icon">📡</div>
+      <div class="label">Mode Offline</div>
+      <div class="value">✓ 3T</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">34</div>
+    <div class="stat-label">Provinsi Terjangkau</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">1.2 Jt</div>
+    <div class="stat-label">Siswa Terbantu</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">87%</div>
+    <div class="stat-label">Kepuasan Guru</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">3T</div>
+    <div class="stat-label">Daerah Terlayani</div>
   </div>
 </div>
 
-<div class="stats-bar">
-  <div class="stat-item"><div class="stat-num" id="s1">0</div><div class="stat-label">Siswa Aktif</div></div>
-  <div class="stat-item"><div class="stat-num" id="s2">0</div><div class="stat-label">Sekolah Terdaftar</div></div>
-  <div class="stat-item"><div class="stat-num" id="s3">0</div><div class="stat-label">Guru Terlatih</div></div>
-  <div class="stat-item"><div class="stat-num" id="s4">0</div><div class="stat-label">Provinsi Tercakup</div></div>
-  <div class="stat-item"><div class="stat-num" id="s5">0</div><div class="stat-label">Model AI Aktif</div></div>
-</div>
-
-<hr class="div" />
-
-<div class="section" id="dashboard">
-  <div style="margin-bottom:3rem">
-    <div class="section-tag">📊 Dashboard Pendidikan</div>
-    <h2 class="section-title">Data Nyata,<br/><em>Dampak Nyata</em></h2>
-    <p class="section-sub">Pantau perkembangan implementasi AI dalam dunia pendidikan Indonesia secara real-time.</p>
-  </div>
-  <div class="dash-grid">
-    <div class="dash-card">
-      <h3>📈 Peningkatan Nilai Siswa per Mata Pelajaran</h3>
-      <div class="chart-wrap"><canvas id="barChart"></canvas></div>
+<!-- FITUR -->
+<section id="fitur">
+  <div class="section-tag">✦ Fitur Utama</div>
+  <h2 class="section-title">AI yang Dirancang untuk Pendidikan Indonesia</h2>
+  <p class="section-sub">Enam fitur unggulan yang mendukung ekosistem belajar mengajar dari tingkat SD hingga SMA di seluruh pelosok negeri.</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon blue">🧠</div>
+      <h3>Tutor Adaptif Personal</h3>
+      <p>AI menyesuaikan gaya belajar setiap siswa — visual, auditori, atau kinestetik — dan menyesuaikan kecepatan materi secara otomatis berdasarkan pemahaman.</p>
     </div>
-    <div class="dash-card">
-      <h3>🗺️ Distribusi Pengguna per Wilayah</h3>
-      <div class="chart-wrap"><canvas id="doughnut"></canvas></div>
+    <div class="feature-card">
+      <div class="feature-icon green">💬</div>
+      <h3>Chatbot Belajar 24/7</h3>
+      <p>Siswa bisa bertanya kapan saja, dalam Bahasa Indonesia maupun bahasa daerah. Tidak perlu menunggu guru — AI selalu siap membantu.</p>
     </div>
-    <div class="dash-card wide">
-      <h3>📉 Tren Kesenjangan Pendidikan Kota vs Desa (2020–2025)</h3>
-      <div class="chart-wrap tall"><canvas id="lineChart"></canvas></div>
+    <div class="feature-card">
+      <div class="feature-icon orange">📝</div>
+      <h3>Koreksi Esai Otomatis</h3>
+      <p>Guru tidak perlu mengoreksi ratusan lembar jawaban sendirian. AI memberikan feedback terperinci tentang tata bahasa, logika, dan konten dalam hitungan detik.</p>
     </div>
-  </div>
-</div>
-
-<hr class="div" />
-
-<div class="section" id="fitur">
-  <div style="margin-bottom:3rem">
-    <div class="section-tag">🤖 Fitur Unggulan</div>
-    <h2 class="section-title">AI yang Bekerja<br/>untuk <em>Setiap Siswa</em></h2>
-    <p class="section-sub">Enam fitur utama yang menggunakan kecerdasan buatan untuk mentransformasi cara belajar di Indonesia.</p>
-  </div>
-  <div class="fitur-grid">
-    <div class="fitur-card">
-      <div class="fitur-icon" style="background:var(--blue-light)">🎯</div>
-      <h4>Pembelajaran Adaptif</h4>
-      <p>AI menganalisis gaya belajar tiap siswa dan menyesuaikan materi secara otomatis berdasarkan kecepatan dan kemampuan mereka.</p>
-      <span class="fitur-tag" style="background:var(--blue-light);color:var(--blue)">Machine Learning</span>
+    <div class="feature-card">
+      <div class="feature-icon blue">📊</div>
+      <h3>Analitik Belajar Real-time</h3>
+      <p>Dashboard guru menampilkan progress tiap siswa, topik yang sulit dipahami, dan rekomendasi intervensi berbasis data — bukan asumsi.</p>
     </div>
-    <div class="fitur-card">
-      <div class="fitur-icon" style="background:var(--orange-light)">💬</div>
-      <h4>Tutor AI 24/7</h4>
-      <p>Chatbot cerdas berbahasa Indonesia yang siap menjawab pertanyaan siswa kapan saja, menjelaskan konsep sulit dengan cara mudah.</p>
-      <span class="fitur-tag" style="background:var(--orange-light);color:var(--orange)">NLP · Bahasa Indonesia</span>
+    <div class="feature-card">
+      <div class="feature-icon green">📡</div>
+      <h3>Mode Offline untuk Daerah 3T</h3>
+      <p>Konten pendidikan dapat diakses tanpa internet di daerah terpencil. Sinkronisasi otomatis saat terhubung kembali untuk mencatat progress belajar.</p>
     </div>
-    <div class="fitur-card">
-      <div class="fitur-icon" style="background:var(--green-light)">📝</div>
-      <h4>Penilaian Otomatis</h4>
-      <p>Sistem AI mengoreksi esai, tugas, dan ujian secara otomatis dengan feedback detail, menghemat waktu guru hingga 70%.</p>
-      <span class="fitur-tag" style="background:var(--green-light);color:var(--green)">Computer Vision · NLP</span>
-    </div>
-    <div class="fitur-card">
-      <div class="fitur-icon" style="background:#fff9e6">📊</div>
-      <h4>Analitik Belajar</h4>
-      <p>Dashboard real-time untuk guru dan orang tua memantau perkembangan belajar siswa dan mengidentifikasi kesulitan lebih awal.</p>
-      <span class="fitur-tag" style="background:#fff9e6;color:#b38600">Data Analytics</span>
-    </div>
-    <div class="fitur-card">
-      <div class="fitur-icon" style="background:#f3e8ff">🌐</div>
-      <h4>Akses Offline & 3T</h4>
-      <p>Dirancang khusus untuk koneksi lemah. Konten dapat diunduh dan digunakan tanpa internet di daerah terpencil Indonesia.</p>
-      <span class="fitur-tag" style="background:#f3e8ff;color:#6b21a8">Edge Computing</span>
-    </div>
-    <div class="fitur-card">
-      <div class="fitur-icon" style="background:#fce7e7">🎮</div>
-      <h4>Gamifikasi Belajar</h4>
-      <p>Sistem poin, badge, dan leaderboard berbasis AI yang membuat belajar menjadi menyenangkan dan memotivasi siswa untuk konsisten.</p>
-      <span class="fitur-tag" style="background:#fce7e7;color:#c0392b">Reinforcement Learning</span>
+    <div class="feature-card">
+      <div class="feature-icon orange">🎮</div>
+      <h3>Gamifikasi & Motivasi</h3>
+      <p>Poin, badge, dan leaderboard kelas membuat belajar terasa seperti bermain. Tingkat retensi belajar meningkat hingga 65% dibanding metode konvensional.</p>
     </div>
   </div>
-</div>
+</section>
 
-<hr class="div" />
-
-<div class="section" id="berita">
-  <div style="margin-bottom:3rem">
-    <div class="section-tag">📰 Berita Baik</div>
-    <h2 class="section-title">Cerita Sukses dari<br/><em>Seluruh Indonesia</em></h2>
-    <p class="section-sub">Kisah nyata bagaimana AI mengubah pendidikan di berbagai pelosok negeri.</p>
+<!-- DASHBOARD -->
+<section id="dashboard" class="dashboard">
+  <div class="section-tag">✦ Data & Dampak</div>
+  <h2 class="section-title">Dashboard Pendidikan Nasional</h2>
+  <p class="section-sub">Data real-time dampak penggunaan AI dalam ekosistem pendidikan Indonesia.</p>
+  <div class="charts-grid">
+    <div class="chart-box wide">
+      <div class="chart-title">📈 Rata-rata Nilai Siswa Sebelum vs Sesudah AI (Per Bulan)</div>
+      <canvas id="chartNilai"></canvas>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">🗺️ Distribusi Pengguna per Wilayah</div>
+      <canvas id="chartWilayah"></canvas>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">📉 Tren Kesenjangan Kota vs Desa</div>
+      <canvas id="chartKesenjangan"></canvas>
+    </div>
   </div>
+</section>
+
+<!-- BERITA BAIK -->
+<section id="berita" class="berita">
+  <div class="section-tag">✦ Berita Baik</div>
+  <h2 class="section-title">Cerita Sukses dari Seluruh Nusantara</h2>
+  <p class="section-sub">Dampak nyata teknologi AI pendidikan dari berbagai penjuru Indonesia.</p>
   <div class="berita-grid">
     <div class="berita-card">
-      <div class="berita-thumb" style="background:linear-gradient(135deg,#e8ecff,#c7d2fe)">📚</div>
+      <div class="berita-img" style="background:#dbeafe;">🏔️</div>
       <div class="berita-body">
-        <div class="berita-meta">🗓 15 Jan 2025 · NTT</div>
-        <h4>AI Tutor Bantu 50.000 Siswa Terpencil NTT Kejar Ketertinggalan</h4>
-        <p>Platform EduAI berhasil meningkatkan rata-rata nilai UN siswa di daerah 3T NTT sebesar 23 poin dalam satu semester.</p>
-        <span class="berita-chip">SDG 4 · Pendidikan</span>
+        <span class="berita-tag">NTT</span>
+        <h3>Siswa di Flores Raih Nilai UN Tertinggi Berkat AI Tutor</h3>
+        <p>SDN Inpres Maumere mencatat peningkatan rata-rata nilai 42 poin setelah 6 bulan menggunakan platform EduAI.</p>
       </div>
     </div>
     <div class="berita-card">
-      <div class="berita-thumb" style="background:linear-gradient(135deg,#fff0ea,#ffd6c0)">👩‍🏫</div>
+      <div class="berita-img" style="background:#d1fae5;">🌿</div>
       <div class="berita-body">
-        <div class="berita-meta">🗓 2 Feb 2025 · Jawa Tengah</div>
-        <h4>1.200 Guru di Solo Raya Hemat 70% Waktu Koreksi Berkat AI</h4>
-        <p>Sistem penilaian otomatis memungkinkan guru lebih fokus pada interaksi langsung dengan siswa yang butuh perhatian khusus.</p>
-        <span class="berita-chip">Efisiensi Guru</span>
+        <span class="berita-tag">Papua</span>
+        <h3>Guru di Jayawijaya Kini Punya Asisten AI untuk 80 Siswa</h3>
+        <p>Dengan koneksi internet minim, mode offline EduAI memungkinkan pembelajaran adaptif di daerah pegunungan Papua.</p>
       </div>
     </div>
     <div class="berita-card">
-      <div class="berita-thumb" style="background:linear-gradient(135deg,#e6f7f1,#b2ead9)">🏆</div>
+      <div class="berita-img" style="background:#ffedd5;">🌊</div>
       <div class="berita-body">
-        <div class="berita-meta">🗓 20 Mar 2025 · Papua</div>
-        <h4>Siswa Papua Juara Olimpiade Sains Nasional Berkat Bimbingan AI</h4>
-        <p>Tiga siswa dari Jayapura raih medali emas OSN Matematika setelah 6 bulan belajar dengan modul AI adaptif EduAI.</p>
-        <span class="berita-chip">Prestasi Siswa</span>
+        <span class="berita-tag">Sulawesi</span>
+        <h3>Kesenjangan Nilai Kota-Desa di Sulbar Turun 28%</h3>
+        <p>Kabupaten Mamuju melaporkan penurunan signifikan disparitas pendidikan berkat program AI adaptif selama satu tahun.</p>
       </div>
     </div>
     <div class="berita-card">
-      <div class="berita-thumb" style="background:linear-gradient(135deg,#fff9e6,#fde68a)">📱</div>
+      <div class="berita-img" style="background:#ede9fe;">🏝️</div>
       <div class="berita-body">
-        <div class="berita-meta">🗓 5 Apr 2025 · Kalimantan</div>
-        <h4>Mode Offline EduAI Jangkau 300 Desa Tanpa Sinyal di Kalimantan</h4>
-        <p>Pelajar di desa terpencil kini bisa belajar 8 mata pelajaran lengkap tanpa koneksi internet berkat fitur unduh konten.</p>
-        <span class="berita-chip">Akses 3T</span>
+        <span class="berita-tag">Maluku</span>
+        <h3>500 Siswa Kepulauan Aru Akses Belajar Tanpa Internet</h3>
+        <p>Tablet berisi konten EduAI offline menjadi solusi nyata bagi siswa di pulau-pulau terpencil Maluku.</p>
       </div>
     </div>
     <div class="berita-card">
-      <div class="berita-thumb" style="background:linear-gradient(135deg,#f3e8ff,#ddd6fe)">🎓</div>
+      <div class="berita-img" style="background:#fce7f3;">🌺</div>
       <div class="berita-body">
-        <div class="berita-meta">🗓 18 Mei 2025 · Sulawesi</div>
-        <h4>Angka Putus Sekolah di Sulbar Turun 40% Setelah Adopsi EduAI</h4>
-        <p>Gamifikasi dan sistem reward berbasis AI terbukti meningkatkan motivasi belajar dan kehadiran siswa secara signifikan.</p>
-        <span class="berita-chip">Retensi Siswa</span>
+        <span class="berita-tag">Kalimantan</span>
+        <h3>Chatbot Bahasa Dayak Bantu Literasi Digital Siswa Pedalaman</h3>
+        <p>EduAI kini mendukung percakapan dalam bahasa daerah Dayak Ngaju untuk meningkatkan keterlibatan siswa.</p>
       </div>
     </div>
     <div class="berita-card">
-      <div class="berita-thumb" style="background:linear-gradient(135deg,#fce7e7,#fca5a5)">🌟</div>
+      <div class="berita-img" style="background:#ecfdf5;">🌾</div>
       <div class="berita-body">
-        <div class="berita-meta">🗓 1 Jun 2025 · Aceh</div>
-        <h4>EduAI Raih Penghargaan UNESCO Inovasi Pendidikan Asia 2025</h4>
-        <p>Platform open-source Indonesia ini diakui dunia sebagai solusi pendidikan paling inovatif di kawasan Asia Tenggara.</p>
-        <span class="berita-chip">Penghargaan Internasional</span>
+        <span class="berita-tag">NTB</span>
+        <h3>Angka Putus Sekolah di Lombok Turun 33% dalam Setahun</h3>
+        <p>Gamifikasi dan sistem reward EduAI berhasil meningkatkan motivasi siswa dan mengurangi angka putus sekolah.</p>
       </div>
     </div>
   </div>
-</div>
+</section>
 
-<hr class="div" />
-
-<div class="section" id="demo">
-  <div style="margin-bottom:0">
-    <div class="section-tag">🤖 Coba AI Sekarang</div>
-    <h2 class="section-title">Rasakan Sendiri<br/><em>Kecerdasan EduAI</em></h2>
-    <p class="section-sub">Simulasikan bagaimana AI kami membantu siswa, guru, dan orang tua dalam proses belajar mengajar.</p>
-  </div>
-  <div class="demo-box">
+<!-- AI DEMO -->
+<section id="demo" class="demo">
+  <div class="section-tag">✦ Coba Langsung</div>
+  <h2 class="section-title">AI Tutor Interaktif</h2>
+  <p class="section-sub">Pilih peranmu dan rasakan pengalaman belajar berbasis AI yang dipersonalisasi.</p>
+  <div class="demo-container">
     <div class="demo-left">
-      <h3>Tanya EduAI</h3>
-      <p>Pilih peran kamu dan tulis pertanyaan atau masalah belajar — AI akan memberikan rekomendasi personal untukmu.</p>
-      <div class="demo-form">
-        <label>Kamu adalah...</label>
-        <select id="role-select">
-          <option value="siswa">🎒 Siswa</option>
-          <option value="guru">👩‍🏫 Guru</option>
-          <option value="ortu">👨‍👩‍👧 Orang Tua</option>
-        </select>
-        <label>Tingkat / Kelas</label>
-        <select id="level-select">
-          <option value="sd">SD (Kelas 1–6)</option>
-          <option value="smp">SMP (Kelas 7–9)</option>
-          <option value="sma">SMA (Kelas 10–12)</option>
-          <option value="pt">Perguruan Tinggi</option>
-        </select>
-        <label>Tulis pertanyaan atau masalahmu</label>
-        <textarea id="question-input" placeholder="Contoh: Saya kesulitan memahami materi integral di kelas 12. Bagaimana cara belajar yang efektif?"></textarea>
-        <button class="btn-dark" onclick="runDemo()" id="demo-btn">✨ Tanya EduAI</button>
+      <p style="font-size:0.85rem;color:var(--muted);font-weight:600;margin-bottom:0.75rem;">SAYA ADALAH:</p>
+      <div class="role-btns">
+        <button class="role-btn active" onclick="setRole('siswa','🎓')">🎓 Siswa SMP/SMA</button>
+        <button class="role-btn" onclick="setRole('guru','👨‍🏫')">👨‍🏫 Guru</button>
+        <button class="role-btn" onclick="setRole('ortu','👨‍👩‍👧')">👨‍👩‍👧 Orang Tua</button>
+      </div>
+      <div style="background:var(--blue-light);border-radius:12px;padding:1.2rem;">
+        <p style="font-size:0.82rem;color:var(--blue);font-weight:600;">💡 Tips</p>
+        <p style="font-size:0.82rem;color:#1e40af;margin-top:0.25rem;">Coba tanya tentang materi pelajaran, cara belajar efektif, atau minta penjelasan konsep yang sulit!</p>
       </div>
     </div>
-    <div class="demo-right">
-      <div class="demo-right-top">
-        <div class="demo-dot" style="background:#ff5f57"></div>
-        <div class="demo-dot" style="background:#febc2e"></div>
-        <div class="demo-dot" style="background:#28c840"></div>
-        <span style="font-size:.78rem;color:rgba(255,255,255,0.4);margin-left:.5rem">EduAI Response</span>
+    <div class="chat-window">
+      <div class="chat-header">
+        <div class="chat-dot"></div>
+        <span>EduAI – Tutor Pintarmu 🤖</span>
       </div>
-      <div class="demo-result-text" id="demo-result">
-        <span class="demo-placeholder">Jawaban AI akan muncul di sini...<br/><br/>Pilih peranmu, tingkat kelas, dan tulis pertanyaanmu di sebelah kiri, lalu klik "Tanya EduAI".</span>
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg ai">Halo! Saya EduAI, tutor pintarmu. 👋 Saya siap membantu kamu belajar dengan cara yang menyenangkan. Mau mulai dari mana hari ini?</div>
+      </div>
+      <div class="chat-input-area">
+        <input class="chat-input" id="chatInput" type="text" placeholder="Ketik pertanyaanmu di sini..." onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="chat-send" onclick="sendChat()">Kirim →</button>
       </div>
     </div>
   </div>
-</div>
+</section>
 
+<!-- FOOTER -->
 <footer>
-  <p style="font-size:1.1rem;margin-bottom:.5rem"><strong>EduAI Indonesia</strong></p>
-  <p>Platform Open Source AI untuk Pendidikan Berkualitas · SDG 4 · Indonesia 🇮🇩</p>
-  <p style="margin-top:.8rem">Dibuat dengan ❤️ oleh mahasiswa ITS · Tugas Pemrograman Web · <a href="#">Lihat di GitHub</a></p>
+  <div>
+    <div class="logo">EduAI Indonesia</div>
+    <p style="margin-top:0.5rem;font-size:0.82rem;">Platform open-source AI untuk pendidikan berkualitas di Indonesia.</p>
+  </div>
+  <p style="font-size:0.82rem;">© 2025 EduAI Indonesia · Tugas Pemrograman Web</p>
+  <div class="sdg-badge">🎯 SDG 4 – Quality Education</div>
 </footer>
 
 <script>
-  function animateCount(id, target, suffix='') {
-    const el = document.getElementById(id);
-    let start = 0;
-    const step = Math.ceil(target / 80);
-    const timer = setInterval(() => {
-      start = Math.min(start + step, target);
-      el.textContent = start.toLocaleString('id-ID') + suffix;
-      if (start >= target) clearInterval(timer);
-    }, 20);
-  }
-  const obs = new IntersectionObserver(e => {
-    if (e[0].isIntersecting) {
-      animateCount('s1', 1250000, '+');
-      animateCount('s2', 48000, '+');
-      animateCount('s3', 92000, '+');
-      animateCount('s4', 34, '');
-      animateCount('s5', 8, '');
-      obs.disconnect();
-    }
-  });
-  obs.observe(document.getElementById('s1'));
+  // CHARTS
+  const chartColors = { blue:'#2563eb', green:'#059669', orange:'#ea580c', light:'#60a5fa', muted:'#475569' };
 
-  Chart.defaults.font.family = "'DM Sans', sans-serif";
-  Chart.defaults.color = '#7a7065';
-  Chart.defaults.borderColor = '#e0d9ce';
-
-  new Chart(document.getElementById('barChart'), {
-    type: 'bar',
-    data: {
-      labels: ['Matematika','Bahasa Ind.','IPA','IPS','Bahasa Ing.','Seni'],
-      datasets: [
-        { label: 'Sebelum AI (%)', data: [58,65,60,63,55,70], backgroundColor: '#e0d9ce', borderRadius: 6, borderSkipped: false },
-        { label: 'Setelah AI (%)', data: [78,82,79,81,76,88], backgroundColor: '#1a3cff', borderRadius: 6, borderSkipped: false }
-      ]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { position: 'bottom', labels: { padding: 16, boxWidth: 12 } } },
-      scales: { y: { beginAtZero: true, max: 100, grid: { color: '#f0ebe0' } }, x: { grid: { display: false } } }
-    }
-  });
-
-  new Chart(document.getElementById('doughnut'), {
-    type: 'doughnut',
-    data: {
-      labels: ['Jawa','Sumatera','Kalimantan','Sulawesi','Papua & Maluku','Bali & NT'],
-      datasets: [{ data: [38,22,12,13,8,7], backgroundColor: ['#1a3cff','#ff6b2b','#ffd60a','#00a86b','#a855f7','#ec4899'], borderColor: '#faf7f2', borderWidth: 3, hoverOffset: 8 }]
-    },
-    options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom', labels: { padding: 12, boxWidth: 10 } } } }
-  });
-
-  new Chart(document.getElementById('lineChart'), {
+  // Nilai
+  const ctxNilai = document.getElementById('chartNilai').getContext('2d');
+  new Chart(ctxNilai, {
     type: 'line',
     data: {
-      labels: ['2020','2021','2022','2023','2024','2025'],
+      labels: ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu'],
       datasets: [
-        { label: 'Kota (skor rata-rata)', data: [72,74,76,78,81,84], borderColor: '#1a3cff', backgroundColor: 'rgba(26,60,255,0.06)', tension: 0.4, fill: true, pointRadius: 5, pointBackgroundColor: '#1a3cff' },
-        { label: 'Desa/3T (skor rata-rata)', data: [48,51,55,60,67,75], borderColor: '#ff6b2b', backgroundColor: 'rgba(255,107,43,0.06)', tension: 0.4, fill: true, pointRadius: 5, pointBackgroundColor: '#ff6b2b' }
+        { label: 'Sebelum AI', data: [58,60,59,61,60,62,61,63], borderColor: chartColors.muted, backgroundColor: 'rgba(71,85,105,0.1)', tension: 0.4, fill: true },
+        { label: 'Sesudah AI', data: [58,63,68,72,75,78,81,85], borderColor: chartColors.blue, backgroundColor: 'rgba(37,99,235,0.15)', tension: 0.4, fill: true }
       ]
     },
     options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { position: 'bottom', labels: { padding: 16, boxWidth: 12 } }, tooltip: { mode: 'index', intersect: false } },
-      scales: { y: { min: 40, max: 100, grid: { color: '#f0ebe0' }, title: { display: true, text: 'Skor Rata-rata', color: '#7a7065' } }, x: { grid: { display: false } } }
+      responsive: true, plugins: { legend: { labels: { color:'#e2e8f0', font:{ size:11 } } } },
+      scales: { x:{ ticks:{color:'#94a3b8'}, grid:{color:'#1e293b'} }, y:{ ticks:{color:'#94a3b8'}, grid:{color:'#334155'}, min:50, max:100 } }
     }
   });
 
-  const responses = {
-    siswa: {
-      sd: "🎯 Hei, pelajar hebat! AI menyarankan metode belajar visual — gunakan gambar, warna-warni, dan cerita untuk mengingat materi. Coba teknik Pomodoro: belajar 25 menit, istirahat 5 menit. Mulailah dari pelajaran yang paling sulit di pagi hari saat otak masih segar!",
-      smp: "📚 Untuk siswa SMP, EduAI merekomendasikan siklus belajar: tonton video 10 menit → buat mind-map → kerjakan 5–10 soal latihan → evaluasi kesalahan. Ulangi setiap hari selama 45 menit. Konsistensi lebih penting dari durasi belajar yang lama!",
-      sma: "🔬 Konsep abstrak seperti integral paling baik dipahami lewat pendekatan kontekstual — hubungkan ke kehidupan nyata. EduAI juga menyarankan teknik 'mengajarkan kembali': coba jelaskan materi ke teman, karena mengajarkan = memahami lebih dalam!",
-      pt: "🎓 Untuk level perguruan tinggi, gunakan active recall dan spaced repetition. Buat flashcard digital, review materi lama setiap 3 hari, dan selalu hubungkan teori dengan riset terkini. Bergabunglah dengan komunitas akademik untuk memperluas wawasan!"
+  // Wilayah
+  const ctxWilayah = document.getElementById('chartWilayah').getContext('2d');
+  new Chart(ctxWilayah, {
+    type: 'doughnut',
+    data: {
+      labels: ['Jawa','Sumatera','Kalimantan','Sulawesi','Papua & Maluku','Lainnya'],
+      datasets: [{ data: [38,22,14,12,8,6], backgroundColor: ['#2563eb','#059669','#ea580c','#7c3aed','#db2777','#0891b2'], borderWidth: 0 }]
     },
-    guru: {
-      sd: "👩‍🏫 EduAI untuk Guru SD merekomendasikan pembelajaran berbasis cerita dan permainan. Fitur analitik kami otomatis mendeteksi siswa yang tertinggal dan memberi notifikasi agar kamu bisa memberikan perhatian lebih tepat waktu. Hemat 3 jam/minggu dengan auto-koreksi!",
-      smp: "📋 Fitur Analitik Kelas EduAI menampilkan heatmap pemahaman siswa per topik — kamu bisa langsung tahu materi mana yang perlu diulang. Bank soal adaptif kami secara otomatis menyesuaikan tingkat kesulitan untuk tiap siswa secara individual.",
-      sma: "🏫 EduAI menyediakan 10.000+ soal terverifikasi sesuai Kurikulum Merdeka. Sistem rekomendasi AI secara otomatis menentukan soal yang tepat untuk kelemahan tiap siswa. Integrasi rapor digital tersedia untuk memudahkan pelaporan ke orang tua.",
-      pt: "🔬 Untuk dosen, EduAI hadir dengan tools deteksi plagiarisme AI, analisis tren pertanyaan mahasiswa, dan generator rubrik penilaian otomatis. Fitur rangkuman diskusi forum membantu menyiapkan materi review lebih efisien!"
+    options: { responsive: true, plugins: { legend: { position:'bottom', labels:{ color:'#94a3b8', font:{size:10}, padding:10 } } } }
+  });
+
+  // Kesenjangan
+  const ctxKesenjangan = document.getElementById('chartKesenjangan').getContext('2d');
+  new Chart(ctxKesenjangan, {
+    type: 'bar',
+    data: {
+      labels: ['2021','2022','2023','2024','2025'],
+      datasets: [
+        { label: 'Kota', data: [78,79,80,82,85], backgroundColor: chartColors.blue },
+        { label: 'Desa', data: [55,57,61,67,74], backgroundColor: chartColors.green }
+      ]
     },
-    ortu: {
-      sd: "👨‍👩‍👧 Dashboard EduAI untuk orang tua mudah dipahami! Pantau waktu belajar anak, mata pelajaran yang dikuasai, dan mana yang perlu bantuan langsung dari HP. AI juga mengirim tips parenting belajar mingguan yang disesuaikan dengan perkembangan anakmu.",
-      smp: "📱 Dapatkan notifikasi real-time saat anak menyelesaikan tugas atau mendapat nilai di bawah KKM. Laporan bulanan AI mencakup tren perkembangan akademik lengkap dengan rekomendasi aktivitas belajar yang bisa dilakukan di rumah bersama.",
-      sma: "🎯 Fitur Career Path AI membantu anak eksplorasi minat dan bakat sejak dini. AI menganalisis pola belajar untuk merekomendasikan jurusan kuliah yang paling sesuai. Fitur perbandingan universitas dan database beasiswa juga tersedia!",
-      pt: "🌟 Pantau kemajuan akademik per semester dan deadline penting kuliah anakmu. Fitur konsultasi karir berbasis AI membantu mahasiswa merencanakan langkah setelah lulus — dari magang, kerja, hingga beasiswa studi lanjut ke luar negeri."
+    options: {
+      responsive: true,
+      plugins: { legend: { labels: { color:'#e2e8f0', font:{size:11} } } },
+      scales: { x:{ ticks:{color:'#94a3b8'}, grid:{color:'#1e293b'} }, y:{ ticks:{color:'#94a3b8'}, grid:{color:'#334155'}, min:40 } }
     }
+  });
+
+  // CHAT
+  let currentRole = 'siswa';
+  const responses = {
+    siswa: [
+      'Tentu! Ayo kita pelajari bareng. Kamu lebih suka penjelasan singkat atau contoh soal dulu? 📚',
+      'Bagus pertanyaannya! Coba kita pecah jadi langkah-langkah kecil supaya lebih mudah dipahami. 🧩',
+      'Kamu sudah mencoba menjawabnya sendiri dulu? Kalau belum, yuk kita coba bersama! 💪',
+      'Ini adalah topik yang sering membingungkan. Tapi tenang, saya punya cara mudah untuk menjelaskannya! ✨',
+      'Hebat! Kamu sudah hampir benar. Mari kita sempurnakan jawabanmu bersama. 🎯'
+    ],
+    guru: [
+      'Saya bisa membantu Bapak/Ibu menganalisis progress siswa di kelas. Mau lihat laporan yang mana? 📊',
+      'Berdasarkan data, ada 3 siswa yang membutuhkan perhatian lebih pada topik ini. Saya bisa siapkan modul remedial! 🎓',
+      'Materi ajar sudah saya siapkan dengan diferensiasi untuk 3 level kemampuan berbeda. 📋',
+      'Sistem koreksi otomatis sudah aktif. Guru dapat fokus pada interaksi langsung dengan siswa. ✅',
+    ],
+    ortu: [
+      'Selamat datang! Saya bisa bantu Bapak/Ibu memantau perkembangan belajar anak setiap hari. 👨‍👩‍👧',
+      'Nilai anak Anda minggu ini meningkat 12 poin! Terutama pada mata pelajaran Matematika. 📈',
+      'Anak Anda sangat aktif belajar — sudah menyelesaikan 5 modul minggu ini. Luar biasa! 🌟',
+      'Ada saran kegiatan belajar yang bisa dilakukan di rumah untuk mendukung pelajaran minggu ini. 🏠',
+    ]
   };
 
-  function runDemo() {
-    const role = document.getElementById('role-select').value;
-    const level = document.getElementById('level-select').value;
-    const question = document.getElementById('question-input').value.trim();
-    const resultEl = document.getElementById('demo-result');
-    const btn = document.getElementById('demo-btn');
-    btn.textContent = '⏳ EduAI sedang berpikir...';
-    btn.disabled = true;
-    resultEl.innerHTML = '<span class="demo-placeholder">Menganalisis pertanyaanmu...</span>';
+  function setRole(role, emoji) {
+    currentRole = role;
+    document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+    event.target.closest('.role-btn').classList.add('active');
+    const msgs = document.getElementById('chatMessages');
+    msgs.innerHTML = `<div class="msg ai">${emoji} Halo! Mode ${role} aktif. Saya siap membantu kamu! Apa yang ingin kamu tanyakan?</div>`;
+  }
+
+  function sendChat() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+    const msgs = document.getElementById('chatMessages');
+    msgs.innerHTML += `<div class="msg user">${text}</div>`;
+    input.value = '';
+    msgs.scrollTop = msgs.scrollHeight;
     setTimeout(() => {
-      const text = responses[role][level];
-      const extra = question ? `<br/><br/>💬 Terkait pertanyaanmu: "<em>${question.substring(0,70)}${question.length>70?'...':''}</em>" — rekomendasi di atas sangat relevan untuk situasimu!` : '';
-      resultEl.innerHTML = text + extra;
-      btn.textContent = '✨ Tanya EduAI';
-      btn.disabled = false;
-    }, 1800);
+      const arr = responses[currentRole];
+      const reply = arr[Math.floor(Math.random() * arr.length)];
+      msgs.innerHTML += `<div class="msg ai">${reply}</div>`;
+      msgs.scrollTop = msgs.scrollHeight;
+    }, 700);
   }
 </script>
 </body>
